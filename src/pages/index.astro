@@ -1,0 +1,449 @@
+---
+import { ELITE_AGENCY_PROMPTS } from '../data/elitePrompts';
+import '../styles/global.css';
+---
+
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Agency & Solopreneur OS</title>
+    
+    
+</head>
+<body class="bg-[#0A0E17] text-gray-100 min-h-screen font-sans antialiased">
+    <!-- Header -->
+    <header class="border-b border-gray-800 bg-gray-900/60 backdrop-blur sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#0066FF] to-[#FFD700] flex items-center justify-center font-bold text-xl text-black shadow-lg shadow-blue-500/20">OS</div>
+                <div>
+                    <span class="font-bold text-lg tracking-wide text-white">AI Agency & Solopreneur OS</span>
+                    <span class="block text-xs text-[#FFD700] font-mono">Command Center v3.0</span>
+                </div>
+            </div>
+            <div class="flex items-center space-x-3">
+                <span id="sync-status" class="text-xs px-3 py-1 bg-blue-950/80 border border-blue-800 text-blue-300 rounded-full">Local Mode (Supabase Ready)</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-32 opacity-0 transition-all duration-300 bg-gray-900 border-2 border-[#FFD700] text-[#FFD700] px-6 py-3 rounded-xl shadow-2xl flex items-center space-x-3 font-semibold">
+        <svg class="w-6 h-6 text-[#FFD700]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+        <span id="toast-msg">Action completed successfully!</span>
+    </div>
+
+    <!-- Main Navigation Tabs -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
+        <div class="flex space-x-2 border-b border-gray-800 pb-4">
+            <button onclick="switchTab('quotes')" id="tab-quotes" class="px-6 py-3 rounded-xl font-semibold transition bg-[#0066FF] text-white shadow-lg shadow-blue-600/30 flex items-center space-x-2">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                <span>1-Click Quote Generator</span>
+            </button>
+            <button onclick="switchTab('crm')" id="tab-crm" class="px-6 py-3 rounded-xl font-semibold transition bg-gray-900 hover:bg-gray-800 text-gray-400 hover:text-white border border-gray-800 flex items-center space-x-2">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                <span>Client Pipeline CRM</span>
+            </button>
+            <button onclick="switchTab('prompts')" id="tab-prompts" class="px-6 py-3 rounded-xl font-semibold transition bg-gray-900 hover:bg-gray-800 text-gray-400 hover:text-white border border-gray-800 flex items-center space-x-2">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
+                <span>12 Elite Prompts</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        <!-- TAB 1: QUOTE GENERATOR -->
+        <div id="section-quotes" class="space-y-8">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Form Column -->
+                <div class="lg:col-span-1 bg-gray-900/80 border border-gray-800 rounded-2xl p-6 shadow-xl space-y-6">
+                    <h2 class="text-xl font-bold text-white flex items-center space-x-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-[#0066FF]"></span>
+                        <span>Proposal & Quote Parameters</span>
+                    </h2>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-400 uppercase mb-1">Client Name</label>
+                            <input type="text" id="q-client" placeholder="e.g. Sarah Jenkins" class="w-full bg-gray-950 border border-gray-800 rounded-xl px-4 py-2.5 text-white focus:border-[#0066FF] focus:outline-none text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-400 uppercase mb-1">Company Name</label>
+                            <input type="text" id="q-company" placeholder="e.g. Acme Corp AI" class="w-full bg-gray-950 border border-gray-800 rounded-xl px-4 py-2.5 text-white focus:border-[#0066FF] focus:outline-none text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-400 uppercase mb-1">Client Email</label>
+                            <input type="email" id="q-email" placeholder="sarah@acmecorp.ai" class="w-full bg-gray-950 border border-gray-800 rounded-xl px-4 py-2.5 text-white focus:border-[#0066FF] focus:outline-none text-sm">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-400 uppercase mb-2">Select Services / Packages</label>
+                            <div class="space-y-2">
+                                <label class="flex items-center space-x-3 p-3 rounded-xl bg-gray-950 border border-gray-800 cursor-pointer hover:border-[#0066FF] transition">
+                                    <input type="checkbox" name="service" value="AI Chatbot Setup" data-price="1500" class="rounded border-gray-700 text-[#0066FF] focus:ring-0">
+                                    <div class="flex-1 text-sm"><span class="font-medium text-white">AI Chatbot Setup</span></div>
+                                    <span class="text-xs font-mono text-[#FFD700]">$1,500</span>
+                                </label>
+                                <label class="flex items-center space-x-3 p-3 rounded-xl bg-gray-950 border border-gray-800 cursor-pointer hover:border-[#0066FF] transition">
+                                    <input type="checkbox" name="service" value="Workflow Automation (n8n/Zapier)" data-price="2500" class="rounded border-gray-700 text-[#0066FF] focus:ring-0">
+                                    <div class="flex-1 text-sm"><span class="font-medium text-white">Workflow Automation</span></div>
+                                    <span class="text-xs font-mono text-[#FFD700]">$2,500</span>
+                                </label>
+                                <label class="flex items-center space-x-3 p-3 rounded-xl bg-gray-950 border border-gray-800 cursor-pointer hover:border-[#0066FF] transition">
+                                    <input type="checkbox" name="service" value="Full Agency Retainer" data-price="4000" class="rounded border-gray-700 text-[#0066FF] focus:ring-0">
+                                    <div class="flex-1 text-sm"><span class="font-medium text-white">Full Agency Retainer</span></div>
+                                    <span class="text-xs font-mono text-[#FFD700]">$4,000</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-400 uppercase mb-1">Custom Add-on Amount ($)</label>
+                            <input type="number" id="q-custom-price" value="0" class="w-full bg-gray-950 border border-gray-800 rounded-xl px-4 py-2.5 text-white focus:border-[#0066FF] focus:outline-none text-sm font-mono">
+                        </div>
+
+                        <button onclick="generateProposal()" class="w-full py-3 bg-[#0066FF] hover:bg-blue-600 text-white font-bold rounded-xl shadow-lg shadow-blue-600/30 transition flex items-center justify-center space-x-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                            <span>Generate Proposal & Quote</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Preview Column -->
+                <div class="lg:col-span-2 bg-gray-900/80 border border-gray-800 rounded-2xl p-8 shadow-xl flex flex-col justify-between">
+                    <div id="proposal-preview" class="space-y-6">
+                        <div class="flex justify-between items-start border-b border-gray-800 pb-6">
+                            <div>
+                                <h3 class="text-2xl font-black text-white">AI AGENCY PROPOSAL</h3>
+                                <p class="text-xs text-[#FFD700] font-mono mt-1" id="preview-quote-id">QUOTE #SOS-2026-001</p>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-sm font-semibold text-white" id="preview-company">Acme Corp AI</p>
+                                <p class="text-xs text-gray-400" id="preview-client">Attn: Sarah Jenkins</p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-4">
+                            <h4 class="text-sm font-bold text-gray-300 uppercase tracking-wider">Selected Scope of Work</h4>
+                            <div id="preview-services-list" class="space-y-2 text-sm text-gray-300">
+                                <p class="text-gray-500 italic">No services selected yet. Fill parameters on the left.</p>
+                            </div>
+                        </div>
+
+                        <div class="border-t border-gray-800 pt-6 flex justify-between items-center">
+                            <div>
+                                <p class="text-xs text-gray-400 uppercase">Total Investment</p>
+                                <p class="text-3xl font-black text-[#FFD700] font-mono" id="preview-total">$0.00</p>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-xs text-gray-400">Validity: 14 Days</p>
+                                <p class="text-xs text-green-400 font-semibold">Status: Ready for Approval</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex space-x-4 pt-8 border-t border-gray-800 mt-8">
+                        <button onclick="copyProposalText()" class="flex-1 py-3 bg-gray-800 hover:bg-[#FFD700] hover:text-gray-950 text-white font-bold rounded-xl transition flex items-center justify-center space-x-2 border border-gray-700">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
+                            <span>Copy Proposal</span>
+                        </button>
+                        <button onclick="window.print()" class="py-3 px-6 bg-gray-800 hover:bg-gray-700 text-white font-bold rounded-xl transition flex items-center space-x-2 border border-gray-700">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+                            <span>Print / Save PDF</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 2: CLIENT CRM -->
+        <div id="section-crm" class="space-y-8 hidden">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-gray-900/80 border border-gray-800 rounded-2xl p-6 shadow-xl">
+                    <p class="text-xs text-gray-400 uppercase font-semibold">Total Pipeline Value</p>
+                    <p class="text-3xl font-black text-[#FFD700] font-mono mt-2" id="total-pipeline-value">$0.00</p>
+                </div>
+                <div class="bg-gray-900/80 border border-gray-800 rounded-2xl p-6 shadow-xl">
+                    <p class="text-xs text-gray-400 uppercase font-semibold">Active Clients / Leads</p>
+                    <p class="text-3xl font-black text-blue-400 font-mono mt-2" id="total-clients-count">0</p>
+                </div>
+                <div class="bg-gray-900/80 border border-gray-800 rounded-2xl p-6 shadow-xl flex items-center justify-between">
+                    <div>
+                        <p class="text-xs text-gray-400 uppercase font-semibold">Quick Action</p>
+                        <p class="text-sm font-bold text-white mt-1">Register New Client Deal</p>
+                    </div>
+                    <button onclick="openClientModal()" class="px-4 py-2 bg-[#0066FF] hover:bg-blue-600 text-white font-bold rounded-xl text-sm transition">+ Add Client</button>
+                </div>
+            </div>
+
+            <!-- Client Table -->
+            <div class="bg-gray-900/80 border border-gray-800 rounded-2xl p-6 shadow-xl">
+                <h3 class="text-lg font-bold text-white mb-4">Client Pipeline Directory</h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="border-b border-gray-800 text-xs font-semibold text-gray-400 uppercase">
+                                <th class="py-3 px-4">Client Name</th>
+                                <th class="py-3 px-4">Company</th>
+                                <th class="py-3 px-4">Email</th>
+                                <th class="py-3 px-4">Deal Status</th>
+                                <th class="py-3 px-4">Expected Value</th>
+                                <th class="py-3 px-4 text-right">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="client-table-body" class="divide-y divide-gray-800/60 text-sm">
+                            <tr>
+                                <td colspan="6" class="py-6 text-center text-gray-500 italic">No clients registered yet. Click "+ Add Client" above.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 3: ELITE PROMPTS -->
+        <div id="section-prompts" class="space-y-8 hidden">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+                <h2 class="text-2xl font-bold border-l-4 border-[#FFD700] pl-3">12 Elite Agency Prompts</h2>
+                <div class="flex space-x-2">
+                    <button onclick="filterPrompts('All')" class="px-4 py-1.5 bg-[#0066FF] text-white rounded-lg text-xs font-semibold">All</button>
+                    <button onclick="filterPrompts('Pricing & Strategy')" class="px-4 py-1.5 bg-gray-900 border border-gray-800 text-gray-300 hover:text-white rounded-lg text-xs font-semibold">Pricing</button>
+                    <button onclick="filterPrompts('Sales & Closing')" class="px-4 py-1.5 bg-gray-900 border border-gray-800 text-gray-300 hover:text-white rounded-lg text-xs font-semibold">Sales</button>
+                    <button onclick="filterPrompts('Client Automation')" class="px-4 py-1.5 bg-gray-900 border border-gray-800 text-gray-300 hover:text-white rounded-lg text-xs font-semibold">Automation</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="prompts-grid">
+                {ELITE_AGENCY_PROMPTS.map((prompt) => (
+                    <div class="prompt-card bg-gray-900/80 border border-gray-800 rounded-2xl p-6 flex flex-col justify-between hover:border-[#FFD700]/50 transition shadow-xl" data-category={prompt.category}>
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-semibold px-2.5 py-1 bg-blue-950 text-blue-300 rounded-md border border-blue-800">{prompt.category}</span>
+                                <span class="text-xs text-gray-500 font-mono">#{prompt.id}</span>
+                            </div>
+                            <h3 class="font-bold text-lg mb-2 text-white">{prompt.title}</h3>
+                            <p class="text-xs text-gray-400 mb-4 italic">{prompt.shortDescription}</p>
+                            <div class="bg-gray-950 p-3 rounded-lg border border-gray-800 text-xs text-gray-300 font-mono max-h-32 overflow-y-auto mb-4 select-all">
+                                {prompt.fullPromptText}
+                            </div>
+                        </div>
+                        <button 
+                            onclick={`copyPromptText(${JSON.stringify(prompt.fullPromptText)})`}
+                            class="w-full py-2.5 px-4 bg-gray-800 hover:bg-[#FFD700] hover:text-gray-950 text-gray-200 font-semibold rounded-xl transition duration-200 flex items-center justify-center space-x-2 border border-gray-700 hover:border-[#FFD700]"
+                        >
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
+                            <span>Copy Prompt</span>
+                        </button>
+                    </div>
+                ))}
+            </div>
+        </div>
+    </main>
+
+    <!-- Add Client Modal -->
+    <div id="client-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center hidden">
+        <div class="bg-gray-900 border border-gray-800 rounded-2xl p-8 max-w-md w-full mx-4 shadow-2xl space-y-6">
+            <h3 class="text-xl font-bold text-white">Register New Client Deal</h3>
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-gray-400 uppercase mb-1">Client Name</label>
+                    <input type="text" id="modal-name" placeholder="John Doe" class="w-full bg-gray-950 border border-gray-800 rounded-xl px-4 py-2 text-white text-sm focus:border-[#0066FF] focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-gray-400 uppercase mb-1">Company</label>
+                    <input type="text" id="modal-company" placeholder="InnoTech AI" class="w-full bg-gray-950 border border-gray-800 rounded-xl px-4 py-2 text-white text-sm focus:border-[#0066FF] focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-gray-400 uppercase mb-1">Email</label>
+                    <input type="email" id="modal-email" placeholder="john@innotech.ai" class="w-full bg-gray-950 border border-gray-800 rounded-xl px-4 py-2 text-white text-sm focus:border-[#0066FF] focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-gray-400 uppercase mb-1">Deal Status</label>
+                    <select id="modal-status" class="w-full bg-gray-950 border border-gray-800 rounded-xl px-4 py-2 text-white text-sm focus:border-[#0066FF] focus:outline-none">
+                        <option value="Lead">Lead</option>
+                        <option value="Proposal Sent">Proposal Sent</option>
+                        <option value="Closed Won">Closed Won</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-gray-400 uppercase mb-1">Expected Value ($)</label>
+                    <input type="number" id="modal-value" value="2500" class="w-full bg-gray-950 border border-gray-800 rounded-xl px-4 py-2 text-white text-sm focus:border-[#0066FF] focus:outline-none font-mono">
+                </div>
+            </div>
+            <div class="flex space-x-4">
+                <button onclick="saveClientDeal()" class="flex-1 py-2.5 bg-[#0066FF] hover:bg-blue-600 text-white font-bold rounded-xl text-sm transition">Save Deal</button>
+                <button onclick="closeClientModal()" class="py-2.5 px-4 bg-gray-800 hover:bg-gray-700 text-gray-300 rounded-xl text-sm transition">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Client-side App Logic -->
+    <script>
+        // Tab Switching
+        function switchTab(tab) {
+            ['quotes', 'crm', 'prompts'].forEach(t => {
+                document.getElementById(`section-${t}`).classList.add('hidden');
+                document.getElementById(`tab-${t}`).className = "px-6 py-3 rounded-xl font-semibold transition bg-gray-900 hover:bg-gray-800 text-gray-400 hover:text-white border border-gray-800 flex items-center space-x-2";
+            });
+            document.getElementById(`section-${tab}`).classList.remove('hidden');
+            document.getElementById(`tab-${tab}`).className = "px-6 py-3 rounded-xl font-semibold transition bg-[#0066FF] text-white shadow-lg shadow-blue-600/30 flex items-center space-x-2";
+        }
+
+        // Toast Notification
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            toast.classList.remove('translate-y-32', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-32', 'opacity-0');
+            }, 3000);
+        }
+
+        // 1-Click Copy Prompt
+        function copyPromptText(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                showToast("Prompt copied successfully!");
+            });
+        }
+
+        // Filter Prompts
+        function filterPrompts(category) {
+            const cards = document.querySelectorAll('.prompt-card');
+            cards.forEach(card => {
+                if (category === 'All' || card.dataset.category === category) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Quote Generator Logic
+        function generateProposal() {
+            const client = document.getElementById('q-client').value || 'Valued Client';
+            const company = document.getElementById('q-company').value || 'Enterprise Partner';
+            const email = document.getElementById('q-email').value || 'client@partner.ai';
+            const customPrice = parseFloat(document.getElementById('q-custom-price').value) || 0;
+
+            const checkboxes = document.querySelectorAll('input[name="service"]:checked');
+            let servicesListHtml = '';
+            let total = customPrice;
+
+            checkboxes.forEach(cb => {
+                const price = parseFloat(cb.dataset.price);
+                total += price;
+                servicesListHtml += `<div class="flex justify-between py-2 border-b border-gray-800/40"><span>• ${cb.value}</span><span class="font-mono text-[#FFD700]">$${price.toLocaleString()}</span></div>`;
+            });
+
+            if (customPrice > 0) {
+                servicesListHtml += `<div class="flex justify-between py-2 border-b border-gray-800/40"><span>• Custom Add-ons & Strategy</span><span class="font-mono text-[#FFD700]">$${customPrice.toLocaleString()}</span></div>`;
+            }
+
+            if (servicesListHtml === '') {
+                servicesListHtml = '<p class="text-gray-500 italic">No services selected. Please select at least one package.</p>';
+            }
+
+            document.getElementById('preview-client').textContent = `Attn: ${client} (${email})`;
+            document.getElementById('preview-company').textContent = company;
+            document.getElementById('preview-services-list').innerHTML = servicesListHtml;
+            document.getElementById('preview-total').textContent = `$${total.toLocaleString(undefined, {minimumFractionDigits: 2})}`;
+            document.getElementById('preview-quote-id').textContent = `QUOTE #SOS-2026-${Math.floor(100 + Math.random() * 900)}`;
+
+            // Save quote locally
+            const quotes = JSON.parse(localStorage.getItem('sos_quotes') || '[]');
+            quotes.push({ client, company, total, date: new Date().toISOString() });
+            localStorage.setItem('sos_quotes', JSON.stringify(quotes));
+
+            showToast("Proposal generated and saved successfully!");
+        }
+
+        function copyProposalText() {
+            const previewText = document.getElementById('proposal-preview').innerText;
+            navigator.clipboard.writeText(previewText).then(() => {
+                showToast("Full proposal copied to clipboard!");
+            });
+        }
+
+        // CRM Client Management
+        let clients = JSON.parse(localStorage.getItem('sos_clients') || '[]');
+
+        function openClientModal() {
+            document.getElementById('client-modal').classList.remove('hidden');
+        }
+
+        function closeClientModal() {
+            document.getElementById('client-modal').classList.add('hidden');
+        }
+
+        function saveClientDeal() {
+            const name = document.getElementById('modal-name').value;
+            const company = document.getElementById('modal-company').value;
+            const email = document.getElementById('modal-email').value;
+            const status = document.getElementById('modal-status').value;
+            const value = parseFloat(document.getElementById('modal-value').value) || 0;
+
+            if (!name || !email) {
+                alert('Please enter client name and email.');
+                return;
+            }
+
+            clients.push({ name, company, email, status, value });
+            localStorage.setItem('sos_clients', JSON.stringify(clients));
+            renderClients();
+            closeClientModal();
+            showToast("Client deal registered successfully!");
+        }
+
+        function renderClients() {
+            const tbody = document.getElementById('client-table-body');
+            if (clients.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" class="py-6 text-center text-gray-500 italic">No clients registered yet. Click "+ Add Client" above.</td></tr>';
+                document.getElementById('total-pipeline-value').textContent = '$0.00';
+                document.getElementById('total-clients-count').textContent = '0';
+                return;
+            }
+
+            let html = '';
+            let totalValue = 0;
+
+            clients.forEach((c, index) => {
+                totalValue += c.value;
+                let badgeColor = 'bg-yellow-950 text-yellow-300 border-yellow-800';
+                if (c.status === 'Closed Won') badgeColor = 'bg-green-950 text-green-300 border-green-800';
+                if (c.status === 'Proposal Sent') badgeColor = 'bg-blue-950 text-blue-300 border-blue-800';
+
+                html += `
+                    <tr class="hover:bg-gray-800/40 transition">
+                        <td class="py-3 px-4 font-medium text-white">${c.name}</td>
+                        <td class="py-3 px-4 text-gray-300">${c.company || '-'}</td>
+                        <td class="py-3 px-4 text-gray-400 text-xs font-mono">${c.email}</td>
+                        <td class="py-3 px-4"><span class="text-xs px-2.5 py-1 rounded-md border ${badgeColor}">${c.status}</span></td>
+                        <td class="py-3 px-4 font-mono text-[#FFD700]">$${c.value.toLocaleString()}</td>
+                        <td class="py-3 px-4 text-right">
+                            <button onclick="deleteClient(${index})" class="text-xs text-red-400 hover:text-red-300 font-semibold">Delete</button>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            tbody.innerHTML = html;
+            document.getElementById('total-pipeline-value').textContent = `$${totalValue.toLocaleString(undefined, {minimumFractionDigits: 2})}`;
+            document.getElementById('total-clients-count').textContent = clients.length;
+        }
+
+        function deleteClient(index) {
+            clients.splice(index, 1);
+            localStorage.setItem('sos_clients', JSON.stringify(clients));
+            renderClients();
+            showToast("Client deal deleted.");
+        }
+
+        // Initialize CRM view on load
+        renderClients();
+    </script>
+</body>
+</html>

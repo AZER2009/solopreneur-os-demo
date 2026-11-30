@@ -1,0 +1,15 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-dark: #0A0E17;
+    --electric-blue: #0066FF;
+    --gold: #FFD700;
+  }
+  body {
+    background-color: var(--bg-dark);
+    color: #f3f4f6;
+  }
+}
