@@ -1,4 +1,99 @@
-<!DOCTYPE html><html lang="en" class="dark"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>AI Agency & Solopreneur OS</title><link rel="stylesheet" href="/_astro/index.CvD0xyOh.css"><script type="module">let n=JSON.parse(localStorage.getItem("sos_clients")||"[]");function d(){const l=document.getElementById("client-table-body");if(n.length===0){l.innerHTML='<tr><td colspan="6" class="py-6 text-center text-gray-500 italic">No clients registered yet. Click "+ Add Client" above.</td></tr>',document.getElementById("total-pipeline-value").textContent="$0.00",document.getElementById("total-clients-count").textContent="0";return}let o="",s=0;n.forEach((t,a)=>{s+=t.value;let e="bg-yellow-950 text-yellow-300 border-yellow-800";t.status==="Closed Won"&&(e="bg-green-950 text-green-300 border-green-800"),t.status==="Proposal Sent"&&(e="bg-blue-950 text-blue-300 border-blue-800"),o+=`
+<!DOCTYPE html><html lang="en" class="dark"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>AI Agency & Solopreneur OS</title><style>
+/* Bulletproof Dark Theme & Component Styles */
+html, body {
+  background-color: #0A0E17 !important;
+  color: #f3f4f6 !important;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+*, *:before, *:after {
+  box-sizing: border-box;
+}
+
+/* Fix all SVG icon sizes explicitly */
+svg {
+  width: 20px !important;
+  height: 20px !important;
+  min-width: 20px !important;
+  min-height: 20px !important;
+  max-width: 24px !important;
+  max-height: 24px !important;
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+/* Larger SVGs where needed */
+.w-6 { width: 24px !important; }
+.h-6 { height: 24px !important; }
+.w-10 { width: 40px !important; }
+.h-10 { height: 40px !important; }
+
+/* Backgrounds & Cards */
+body {
+  background: #0A0E17 !important;
+  min-height: 100vh;
+}
+
+header {
+  background-color: rgba(17, 24, 39, 0.9) !important;
+  border-bottom: 1px solid #1f2937 !important;
+  backdrop-filter: blur(8px);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.bg-gray-950, input, select, textarea {
+  background-color: #0F172A !important;
+  color: #ffffff !important;
+  border-color: #1E293B !important;
+}
+
+.bg-gray-900, div[class*="bg-gray-900"] {
+  background-color: #111827 !important;
+  border-color: #1F2937 !important;
+}
+
+.border-gray-800 {
+  border-color: #1F2937 !important;
+}
+
+/* Colors */
+.text-white { color: #ffffff !important; }
+.text-gray-100 { color: #f3f4f6 !important; }
+.text-gray-300 { color: #d1d5db !important; }
+.text-gray-400 { color: #9ca3af !important; }
+.text-gray-500 { color: #6b7280 !important; }
+.text-\[\#FFD700\], .text-gold { color: #FFD700 !important; }
+.bg-\[\#0066FF\], .bg-blue-600 { background-color: #0066FF !important; color: #ffffff !important; }
+.text-\[\#0066FF\] { color: #0066FF !important; }
+
+/* Buttons & Interactive */
+button {
+  cursor: pointer;
+}
+
+/* Utility layout fixes */
+.flex { display: flex; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.space-x-3 > * + * { margin-left: 0.75rem; }
+.space-x-2 > * + * { margin-left: 0.5rem; }
+.space-y-6 > * + * { margin-top: 1.5rem; }
+.space-y-4 > * + * { margin-top: 1rem; }
+.grid { display: grid; }
+.gap-8 { gap: 2rem; }
+.gap-6 { gap: 1.5rem; }
+.rounded-2xl { border-radius: 1rem; }
+.rounded-xl { border-radius: 0.75rem; }
+.p-6 { padding: 1.5rem; }
+.p-8 { padding: 2rem; }
+.shadow-xl { box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 10px 10px -5px rgba(0, 0, 0, 0.04); }
+</style><link rel="stylesheet" href="/solopreneur-os-demo/_astro/index.mmAl_bkp.css"><script type="module">let n=JSON.parse(localStorage.getItem("sos_clients")||"[]");function d(){const l=document.getElementById("client-table-body");if(n.length===0){l.innerHTML='<tr><td colspan="6" class="py-6 text-center text-gray-500 italic">No clients registered yet. Click "+ Add Client" above.</td></tr>',document.getElementById("total-pipeline-value").textContent="$0.00",document.getElementById("total-clients-count").textContent="0";return}let o="",s=0;n.forEach((t,a)=>{s+=t.value;let e="bg-yellow-950 text-yellow-300 border-yellow-800";t.status==="Closed Won"&&(e="bg-green-950 text-green-300 border-green-800"),t.status==="Proposal Sent"&&(e="bg-blue-950 text-blue-300 border-blue-800"),o+=`
                     <tr class="hover:bg-gray-800/40 transition">
                         <td class="py-3 px-4 font-medium text-white">${t.name}</td>
                         <td class="py-3 px-4 text-gray-300">${t.company||"-"}</td>
